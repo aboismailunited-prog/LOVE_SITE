@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Message ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#ff4b91,#ff85a2);display:flex;justify-content:center;align-items:center;padding:20px}
+.card{background:#fff;width:100%;max-width:500px;border-radius:25px;padding:30px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+h1{color:#ff4081;margin-bottom:15px}
+input{width:100%;padding:12px;margin:10px 0;border:2px solid #ddd;border-radius:12px}
+button{border:none;padding:12px 25px;border-radius:12px;cursor:pointer;font-size:18px}
+.create{background:#ff4081;color:white}.yes{background:#4CAF50;color:white}.no{background:#f44336;color:white;position:relative}
+.link-box{margin-top:15px;background:#f5f5f5;padding:10px;border-radius:10px;word-break:break-all}
+#lovePage{display:none}
+</style>
+</head>
+<body>
+<div class="card" id="creator">
+<h1>❤️ أنشئ رسالة حب ❤️</h1>
+<input id="name" placeholder="اسم الشخص">
+<button class="create" onclick="createLink()">إنشاء الرابط</button>
+<div id="result"></div>
+</div>
+
+<div class="card" id="lovePage">
+<h1 id="title"></h1>
+<p style="margin:20px 0;font-size:20px;">هل توافق أن تكون معي؟ ❤️</p>
+<button class="yes" onclick="accepted()">نعم 😍</button>
+<button class="no" id="noBtn">لا 😅</button>
+<h2 id="answer" style="margin-top:20px;"></h2>
+</div>
+
+<script>
+const params=new URLSearchParams(location.search);
+const target=params.get("name");
+if(target){
+document.getElementById("creator").style.display="none";
+document.getElementById("lovePage").style.display="block";
+document.getElementById("title").innerHTML=target+" ❤️";
+}
+function createLink(){
+const name=document.getElementById("name").value;
+if(!name){alert("اكتب الاسم");return;}
+const link=location.origin+location.pathname+"?name="+encodeURIComponent(name);
+document.getElementById("result").innerHTML=`<div class="link-box">${link}</div><br><button onclick="navigator.clipboard.writeText('${link}')">نسخ الرابط</button>`;
+}
+function accepted(){
+document.getElementById("answer").innerHTML="🥰❤️ تمت الموافقة بنجاح ❤️🥰";
+}
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position="fixed";
+noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+});
+</script>
+</body>
+</html>
